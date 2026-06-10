@@ -2,6 +2,8 @@
 
 This guide explains the R analysis code for processing and analyzing the pre/post survey data.
 
+> **No response data is included.** The raw Qualtrics exports contain student PII (names, emails, IP/geolocation) and are withheld for privacy. What *is* provided is the **survey instrument itself** — the blank questionnaire in [`SURVEY_INSTRUMENT.md`](SURVEY_INSTRUMENT.md) (human-readable) and [`R/codebook.csv`](R/codebook.csv) (machine-readable). Recreate the survey in your own Qualtrics account, collect your own (consented) responses, and run the pipeline below on those exports.
+
 ## Files
 
 **`clean_data.R`** — Data import and cleaning

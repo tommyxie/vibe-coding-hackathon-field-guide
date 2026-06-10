@@ -13,6 +13,7 @@ This kit accompanies the inaugural Vibe Coding Hackathon at the Meditz College o
 | [`field-guide/`](field-guide/) | **The Facilitator's Field Guide** — the full blueprint: phases, run-of-show, judging rubric, campus-coalition strategy, recruitment, and the assessment kit. Start here. (`.qmd` source + compiled `.pdf`) |
 | [`HACKATHON_THEME.md`](HACKATHON_THEME.md) | **The Kaizen theme guide** handed to participants — the pedagogy and the day's challenge framing. |
 | [`NEWSLETTER_SAMPLE.md`](NEWSLETTER_SAMPLE.md) | **A sample clinic newsletter** sent to participants between the workshop and the event — models the encouraging, practical tone that sustains momentum. |
+| [`SURVEY_INSTRUMENT.md`](SURVEY_INSTRUMENT.md) | **The pre/post survey instrument** — the blank questionnaire (questions + response scales) you can recreate in your own Qualtrics. No response data, just the instrument. |
 | [`R/`](R/) | **The analysis pipeline** — base-R scripts to clean survey exports, recode Likert items, and produce the figures, plus the `codebook.csv` that drives the recoding. |
 | [`ANALYSIS_GUIDE.md`](ANALYSIS_GUIDE.md) | How the R code works and how to point it at your own survey data. |
 | [`images/`](images/) | Figures referenced by the documents. |
@@ -21,7 +22,7 @@ This kit accompanies the inaugural Vibe Coding Hackathon at the Meditz College o
 
 1. **Read the Field Guide** (`field-guide/field-guide.pdf`) for the complete model.
 2. **Adapt the theme** in `HACKATHON_THEME.md` to your event (or keep Kaizen).
-3. **Build the assessment in from day one.** The survey instrument is reproduced in the Field Guide's appendix; the analysis pipeline in `R/` shows how to score it.
+3. **Build the assessment in from day one.** The full questionnaire is in [`SURVEY_INSTRUMENT.md`](SURVEY_INSTRUMENT.md) (also reproduced in the Field Guide's appendix); the analysis pipeline in `R/` shows how to score it.
 4. **Run a variation, measure it, and share what you learned.**
 
 ## Rendering the documents

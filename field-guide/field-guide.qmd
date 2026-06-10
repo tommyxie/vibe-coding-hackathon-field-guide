@@ -1,0 +1,417 @@
+---
+title: "Run Your Own AI-Coding Hackathon"
+subtitle: "A Facilitator's Field Guide: Building a liberal-arts-oriented 'vibe coding' program"
+author: "Tommy Xie, Ph.D., Director of Fredrickson Family Innovation Lab, Meditz College of Arts and Sciences, Fairfield University"
+date: "2026-06-12"
+date-format: "MMMM YYYY"
+format:
+  html:
+    theme: journal
+    toc: true
+    toc-depth: 2
+    toc-title: "The toolkit"
+    embed-resources: true
+    fig-width: 7.5
+    fig-height: 4.4
+  pdf:
+    documentclass: scrartcl
+    fontsize: 10.5pt
+    geometry: margin=1in
+    toc: true
+    toc-depth: 2
+    colorlinks: true
+    fig-width: 6.2
+    fig-height: 3.7
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup}
+TEXT_SCALE <- 0.68       # compact figures: shrink slide-sized labels so they don't overlap
+source("talk_setup.R")   # data, stats (w_*), and plot_*() evidence figures
+
+# ── Assessment-appendix helpers (instrument generated from the codebook) ──────
+cb <- read.csv("codebook.csv", stringsAsFactors = FALSE)
+cb <- cb[!grepl("_TEXT$", cb$merged_variable), ]
+anchors <- c(
+  likert5     = "5-point agreement (1 Strongly Disagree → 5 Strongly Agree)",
+  confidence5 = "5-point confidence (Not at all → Extremely confident)",
+  prep5       = "5-point preparedness (Not at all → Very well prepared)",
+  likely5     = "5-point likelihood (Very unlikely → Very likely)",
+  satisfaction5 = "5-point satisfaction (Very Dissatisfied → Very Satisfied)",
+  nps_0to10   = "0–10 recommendation scale",
+  coding_experience3 = "Single choice (prior coding experience)",
+  ai_usage_freq = "Single choice (AI-tool use frequency)",
+  engagement3 = "Single choice (engagement level)",
+  participation = "Single choice (individual / team)",
+  portfolio_pre = "Single choice (yes / no)", portfolio_post = "Single choice (yes / no)",
+  career_change = "Single choice (no change / somewhat open / actively considering)",
+  multiselect = "Select all that apply", free_text = "Open-ended response")
+stem <- function(txt) {
+  s <- sub(".*Please indicate your level of agreement with each statement\\. - ", "", txt)
+  s <- sub("\\s*-\\s*Selected Choice$", "", s)
+  trimws(sub("Learning Outcomes Please indicate your level of agreement with each statement\\. - ", "", s))
+}
+emit_items <- function(df) {
+  for (i in seq_len(nrow(df))) cat(sprintf("%d. %s\n", i, stem(df$question_text[i])))
+  cat(sprintf("\n*Scale: %s*\n\n", anchors[[unique(df$scale)[1]]]))
+}
+```
+
+::: {.callout-note appearance="simple" icon=false}
+**How to use this guide.** This is a working toolkit, not a report. It gives you
+a complete, adaptable blueprint for running a humanities-first AI-coding
+("vibe coding") hackathon: the schedule, the pedagogy, a judging rubric, a
+campus-coalition and recruitment strategy, and a ready-to-run assessment kit to
+prove it worked on your own campus. Boxes marked **TEMPLATE** are starting points designed to be
+edited. Boxes marked **EVIDENCE** report what happened when we ran it
+(*n* = 9 paired participants), so you can see which design choices were
+load-bearing.
+:::
+
+# 1 · Why run this
+
+Employers increasingly need people who can develop, deploy, or work *alongside*
+AI systems, and liberal arts graduates face a perceived **employability gap**
+against a tech-driven workforce. Yet most AI-literacy training stops at *chatting*
+with AI, leaving students as **passive consumers**. Their humanities training
+builds interpretation, communication, ethical reasoning, and user-centered problem
+framing, strengths they rarely get to apply through technical tools, so they
+underestimate their own capacity to build. Most hackathons reinforce that by being
+designed for people who already code.
+
+This model inverts the premise: with AI-assisted ("vibe") development, guiding
+an AI agent in natural language rather than mastering syntax, students with
+little coding background can turn **domain knowledge into working prototypes** in
+a single day. The aim is to move them from **passive AI consumers to creators**
+of human-centered, ethical tools, and to walk away believing they belong in
+tech-adjacent work.
+
+**It is already happening outside the classroom.** A working parent built "Crash
+Out Diary," an anonymous venting app that answers with a grounding technique; a
+journalist built "LunchBox Buddy," which reads a photo of your fridge and plans
+meals; a biologist vibe-coded a working proteomics-analysis platform in minutes
+and published on it. Non-experts are shipping real, useful software, which is
+exactly the premise this program puts in front of students.
+
+::: {.callout-tip appearance="simple" icon=false}
+**EVIDENCE: it works.** After one six-hour event, participants showed large,
+statistically significant gains in technology self-efficacy
+(`r w_se$pre_m` → `r w_se$post_m`, *r* = `r w_se$r`) and AI/coding knowledge
+(`r w_kn$pre_m` → `r w_kn$post_m`, *r* = `r w_kn$r`), and a significant drop in
+perceived barriers (`r w_br$pre_m` → `r w_br$post_m`). Two-thirds rethought their
+career possibilities; the Net Promoter Score median was 10. Every participant,
+including three with zero prior coding experience, left with a working app they
+built themselves.
+:::
+
+# 2 · The model at a glance
+
+A multi-phase program anchored by one six-hour hackathon, unified by a single
+pedagogical theme (**Kaizen**, "change for the better"). Four design choices do
+most of the work:
+
+1. **Human-in-the-loop tooling** removes the syntax barrier: students describe
+   intent in natural language and *direct* the AI as it generates, iterates, and
+   debugs, staying the decision-maker throughout.
+2. **A unifying theme** (Kaizen) manages the emotional arc of building under
+   pressure and reframes imperfection as progress.
+3. **Domain ownership**: students build in *their* field, so humanities
+   training becomes an asset rather than a deficit.
+4. **A built-in assessment loop** (pre/post survey) makes impact visible and
+   fundable.
+
+| Phase | Timing | Purpose |
+|---|---|---|
+| 1 · Pre-workshop training | ~2 hrs, ~3 wks out | Program overview, install tools, building coding environment, git, software engineering primer |
+| 2 · Hands-on vibe coding workshop | ~4 hrs, ~3 wks out | Guided first build with AI coding tools |
+| 3 · Optional clinics | drop-in, 2–3 wks | Faculty support keeps momentum between workshop and event; weekly newsletter, one-on-one coaching |
+| 4 · The hackathon | 6 hrs, one afternoon | Live build, judging, prizes |
+
+: The four-phase blueprint. {tbl-colwidths="[26,22,52]"}
+
+# 3 · Phase-by-phase blueprint
+
+**Phase 1: Pre-workshop training (~2 hours).** A short session about three weeks out that gets every participant's machine, accounts, and AI tool installed and working, and gives them a foundational understanding of building software with AI so they can hit the ground running on workshop day. It is the single highest-leverage session you will run: it spares everyone the day-of chaos of logins and installs eating into build time.
+
+**Phase 2: Hands-on vibe coding workshop (~4 hours).** A guided session, led by an
+instructor, where students build something small end-to-end with the AI tool.
+The goal is a first taste of the full loop (describe, generate, test, iterate),
+not mastery. They should leave having made *something* work.
+
+**Phase 3: Optional coding clinics (drop-in, 2–3 weeks).** Faculty- or
+mentor-staffed office hours between the workshop and the event. Low cost, high
+signal: the students who show up are the ones who will thrive, and the contact
+sustains momentum.
+
+**Phase 4: The hackathon (6 hours).** The main event; see the run-of-show
+below.
+
+# 4 · Hackathon-day programming
+
+::: {.callout-important appearance="simple" icon=false}
+**TEMPLATE: a six-hour build day (12:00–6:00 PM).** The *tooling* (a blank
+canvas; Claude Desktop or Antigravity) and the *pitch format* (a 5-minute
+presentation + 2–3 minutes of judges' feedback) are from the actual event; the
+block *timing* is a template, extended with two fixes our participants asked for
+(a fuller mid-point check-in and a dedicated pitch-prep window). Adjust freely.
+:::
+
+| Time | Block | Notes |
+|---|---|---|
+| 12:00–12:15 | **Welcome & framing** | State the theme and rules. One hard rule: *no pre-written code*; start from a blank canvas in Claude Desktop or Antigravity. |
+| 12:15–12:45 | **Planning sprint (no code yet)** | Concept, user, architecture, UX flow, feature list, tech stack. Enforce: nothing gets generated until the plan exists. |
+| 12:45–3:00 | **Build block 1** | First working version. Encourage a "milestone save" the moment anything runs. |
+| 3:00–3:15 | **Mid-point check-in** | Each builder names one win and logs rough edges as *signals, not failures.* |
+| 3:15–5:00 | **Build block 2** | Iterate toward the demo. Mentors float. |
+| 5:00–5:20 | **Pitch prep** | Dedicated window with the rubric in hand + one practice pass. |
+| 5:20–5:55 | **Pitches & judging** | Per team: a 5-min pitch (the app and its Kaizen connection · *Early Prototype vs. Current Version* · live demo · future vision) + 2–3 min of judges' feedback. |
+| 5:55–6:00 | **Awards** | Recognize progress, not just polish. |
+
+**The two guidelines that matter most:** (1) *plan before you generate*: the
+30-minute no-code planning sprint forces problem definition; (2) *milestone
+saves*: frequent checkpoints give students a visible record of their own
+progress, which is where confidence comes from.
+
+# 5 · The Kaizen theme
+
+**Kaizen** (改善 · *kai* "change" + *zen* "good") means "change for the better":
+progress through small, repeated improvements rather than grand reinvention. Its
+three principles set the tone for the room:
+
+- **Small steps, big impact**: start from a solid foundation and make it 1%
+  better each iteration; small improvements compound.
+- **Everyone contributes**: the person doing the work sees inefficiencies no
+  manager or architect could; every participant is an agent of change.
+- **No finish line**: you never "arrive" at perfection; the prototype should
+  feel like the *beginning* of something, not a finished product.
+
+![Spotify MVP skateboard-to-car diagram, Henrik Kniberg. Source: blog.crisp.se](promo/Making-sense-of-MVP-.jpg){fig-align="center" width="80%"}
+
+The theme is not decoration; it is the mechanism. Three concrete moves turn
+those principles into measurable confidence:
+
+- **Psychological safety around imperfection.** Tell students explicitly that
+  rough edges are *signals, not failures*, and that a prototype is a *beginning,
+  not a finished product.* This lowers the stakes of early failure, the known
+  killer of self-efficacy.
+- **Structured retrospection.** Require an **"Early Prototype vs. Current
+  Version"** comparison in the final pitch. This forces students to *notice their
+  own progress*, which is the experiential core of confidence growth.
+- **Domain ownership.** Frame non-CS expertise as the edge: "the person who
+  understands the problem builds the best solution." This is why your cohort will
+  build for caregivers, patients, nonprofits, and classmates, not generic demos.
+
+*Why a theme at all?* Fujifilm used Kaizen to make photography joyful again,
+with tactile dials and firmware updates that improved cameras **already in
+customers' hands**, so buying a camera felt like the start of a relationship,
+not the end.
+A unifying theme gives students that same permission to treat their build as an
+ongoing craft rather than a one-shot deliverable.
+
+::: {.callout-tip appearance="simple" icon=false}
+**EVIDENCE: the frame is load-bearing.** Feeling intimidated by coding fell a
+full point (3.44 → 2.44 on a 5-point scale), and the belief that "you need a CS
+degree to belong in tech" dropped too. When asked to describe a moment their
+confidence shifted, participants almost universally described *noticing
+accumulated progress*, exactly the response the retrospection structure was
+designed to produce.
+:::
+
+# 6 · Judging rubric
+
+::: {.callout-note appearance="simple" icon=false}
+**The rubric we actually used.** Scored out of 100. The weighting is the
+message: **theme alignment and evidence of iteration matter most; technical
+completeness matters least.** A partial but working prototype that tells a
+compelling story of improvement outscores a polished product with no evidence of
+iteration. **Publish these weights before the event**: failing to do so was our
+most common complaint (one strong participant wrongly assumed presentation
+dominated, when it is only 15%).
+:::
+
+| Criterion | Points | What judges look for |
+|---|---:|---|
+| **Theme alignment** | 30 | Does it deliver incremental improvement to users, or empower them to make small changes themselves? Is the problem worth solving? |
+| **Iteration & process** | 25 | Genuine iterative process with visual evidence (screenshots/recordings) of how the app evolved from early prototype to current version. |
+| **Creativity & impact** | 20 | Original or a fresh take on a known problem; would the target users actually benefit? |
+| **Presentation quality** | 15 | Clear, well-structured, within time; concept, demo, and a vision for the future. |
+| **Technical achievement** | 10 | Functionality *relative to ambition*: a working slice beats a polished mockup with nothing behind it. |
+
+: Event judging rubric (out of 100). {tbl-colwidths="[26,12,62]"}
+
+**Logistics:** recruit 3–4 judges (mix of industry + faculty), give them the
+rubric in advance, and have them write one sentence of feedback per criterion;
+written comments prevent the misunderstandings that scores alone create. A
+ready-to-print scorecard (per-criterion bands plus a comments box) accompanies
+the rubric in the source document.
+
+# 7 · Build your campus coalition
+
+You can't run this alone, and you don't have to. Collaborate with the people who
+want to see the project succeed, and lead with *their* incentive rather than
+yours: recruit the offices whose **own goals your hackathon already advances**.
+
+| Campus ally | What's in it for them |
+|---|---|
+| **Career & Professional Development** | Employable grads with portfolio pieces: the tangible skills employers ask for |
+| **University Advancement** | Alumni as judges & mentors; a donor-ready story of innovation |
+| **Admissions & Marketing** | Student-success narratives and visually rich event content |
+| **Academic leadership** | Administrators who believe the train has left the station and liberal arts education needs to evolve |
+
+: Map each office to its self-interest, then bring them in early. {tbl-colwidths="[34,66]"}
+
+Our inaugural run was a three-way collaboration: the **Fredrickson Family
+Innovation Lab**, **Career & Professional Development**, and **University
+Advancement**. That coalition supplied the judges and mentors, the funding, the channels of promotions, and
+the institutional story. Recruit your allies *before* you recruit students: their
+buy-in is what turns a one-time event into a sustainable program.
+
+# 8 · Recruitment & sizing
+
+- **Screen for initiative, not skill.** An RSVP step that asks applicants to do
+  something small filters for the students who will engage. Mixed coding
+  backgrounds are a feature; aim to include some students with *zero* experience.
+- **Build a mixed-major cohort.** Disciplinary breadth produces a richer set of
+  problems and prototypes.
+- **Size for completion.** Cap at a number you can mentor well; target **12–18
+  *completers*** (plan for attrition between sign-up and event).
+
+::: {.callout-tip appearance="simple" icon=false}
+**EVIDENCE: recruit sophomores.** Sophomores were the ones "actively
+considering" tech roles afterward and showed the most career-plan stability.
+They retain the academic runway (a minor, coursework, an internship) to convert
+a confidence shift into action, in ways graduating seniors cannot. **Sophomore
+year may be the optimal moment to enroll.**
+:::
+
+# 9 · Measure your impact (the assessment kit)
+
+A pre/post survey is what turns a fun event into evidence you can take to a dean
+or a funder. Administer the **same core items before and after**, matched by
+participant, and you can show movement.
+
+**What to measure** (four repeated multi-item constructs + outcome items):
+
+- **Self-Efficacy**: "I can build / debug / manage an AI build" (5 items)
+- **Knowledge**: vibe coding, AI vs. traditional coding, prompting, human-in-loop (5 items)
+- **Perceived Barriers**: intimidation, "need a CS degree," degree not valued (4 items, reverse-keyed)
+- **Attitudes**: relevance, humanities-can-build, accessibility (5 items)
+- **Confidence**: interview, pitch, collaboration; plus post-only **learning
+  outcomes, satisfaction, NPS, and career impact.**
+
+**How to analyze (small-sample recipe).** With a cohort this size, use the
+**Wilcoxon signed-rank test** for paired pre/post differences and report an
+effect size (rank-biserial *r*); treat everything as exploratory. Don't over-read
+*p*-values at small *n*: the effect sizes and the direction of movement are the
+story.
+
+```{r fig-evidence}
+#| fig-cap: "What success looks like: pre/post composite means across constructs from the inaugural run (n = 9). Filled = post; open = pre. Everything actionable moved; attitudes (already high) held: a ceiling, not a failure."
+#| fig-height: 4.0
+plot_overview()
+```
+
+::: {.callout-note appearance="simple" icon=false}
+The full, ready-to-administer instrument is in the **Appendix**.
+:::
+
+# 10 · Make it your own: adaptation menu
+
+::: {.callout-important appearance="simple" icon=false}
+**TEMPLATE: dials you can turn.** The model is robust to these variations;
+change one axis at a time and re-measure.
+:::
+
+| Dial | What to weigh |
+|---|---|
+| **Training pipeline** | A short, intensive boot camp **vs.** a paced timeline spread over weeks |
+| **Disciplines** | Campus-wide and mixed-major **vs.** a single discipline or department |
+| **Support** | How collaborative do you want to be? Hands-off and self-directed **vs.** high-touch, with floating mentors and faculty coaches |
+| **Coding tools** | IDE + AI agent (Claude Desktop or Antigravity, Cursor) **vs.** packaged vibe-coding platforms (Lovable, Replit) |
+| **Team size** | Solo, duo, triple, or quads; collaboration outcomes rise with team size |
+| **Theme** | Broad enough to invite diverse ideas, narrow enough for coherence across projects and fair judging |
+| **Problem source** | Student-chosen, open-ended projects **vs.** solving a real problem for a nonprofit partner |
+
+: Adaptation axes. {tbl-colwidths="[24,76]"}
+
+# 11 · Caveats & solutions
+
+| Caveat | Solution |
+|---|---|
+| Judging feels arbitrary | Publish the rubric and its weights *before* the event; require written feedback |
+| Rushed, unclear pitches | Add the dedicated 20-min pitch-prep window with one practice pass |
+| Students can't see the humanities link | Run a debrief mapping each student's domain expertise to the user need they served |
+| "Where do I fit in tech?" stays fuzzy | Add a short module on software-team roles (PM, UX, technical writer, AI ethicist) |
+| Prototypes feel like throwaway demos | Partner with local nonprofits so students build against a real brief |
+| You can't prove it worked | Build the pre/post survey in from day one (see the Appendix) |
+
+---
+
+# Appendix · The assessment instrument
+
+Item stems reproduced verbatim from the survey codebook. The four Likert
+constructs and four confidence/preparedness items are administered **both before
+and after**; the remaining items are post-only.
+
+## Repeated: Self-Efficacy
+
+```{r results='asis'}
+emit_items(cb[grepl("^pre_Q_SelfEfficacy_", cb$merged_variable), ])
+```
+
+## Repeated: Knowledge
+
+```{r results='asis'}
+emit_items(cb[grepl("^pre_Q_Knowledge_", cb$merged_variable), ])
+```
+
+## Repeated: Perceived Barriers (reverse-keyed)
+
+```{r results='asis'}
+emit_items(cb[grepl("^pre_Q_Barriers_", cb$merged_variable), ])
+```
+
+## Repeated: Attitudes
+
+```{r results='asis'}
+emit_items(cb[grepl("^pre_Q_Attitudes_", cb$merged_variable), ])
+```
+
+## Repeated: Confidence & preparedness (single items)
+
+```{r results='asis'}
+conf <- cb[cb$merged_variable %in% c("pre_Q_InterviewConfidence","pre_Q_PitchConfidence",
+                                     "pre_Q_CollabConfidence","pre_Q_HumanitiesPrep"), ]
+for (i in seq_len(nrow(conf)))
+  cat(sprintf("- **%s**: *%s*\n", stem(conf$question_text[i]), anchors[[conf$scale[i]]]))
+```
+
+## Post-only: Learning Outcomes
+
+```{r results='asis'}
+emit_items(cb[grepl("^post_Q_LearningOutcomes_", cb$merged_variable), ])
+```
+
+## Post-only: Outcomes, intentions & open-ended
+
+```{r results='asis'}
+po <- cb[cb$merged_variable %in% c("post_Q_Satisfaction","post_Q_NPS","post_Q_Engagement",
+         "post_Q_ContinueAI","post_Q_FurtherTraining","post_Q_PortfolioInclusion",
+         "post_Q_CareerChange"), ]
+for (i in seq_len(nrow(po)))
+  cat(sprintf("- **%s**: *%s*\n", stem(po$question_text[i]), anchors[[po$scale[i]]]))
+open <- cb[cb$survey == "post" & cb$scale == "free_text", ]
+cat("\n**Open-ended:**\n\n")
+for (i in seq_len(nrow(open))) cat(sprintf("- %s\n", open$question_text[i]))
+```
+
+::: {.callout-note appearance="simple" icon=false}
+*The TEMPLATE boxes (Hackathon programming, adaptation menu, sizing targets) are
+recommended starting points adapted from the real event, not a record of
+exact procedures used. The judging rubric and the Kaizen theme are reproduced
+from the actual event materials. The EVIDENCE boxes report measured results from
+the pre- and post-program surveys (paired participants); treat all inference as exploratory.*
+:::

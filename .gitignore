@@ -1,0 +1,24 @@
+# --- Participant data: NEVER commit (student PII / FERPA) ---
+*.rds
+vibe_coding_merged_*.csv
+*Survey*.csv
+*Grouping*.csv
+*_Email.docx
+
+# --- Quarto / R build artifacts ---
+/.quarto/
+*_files/
+*_cache/
+
+# Auto-rendered HTML companions of the Markdown docs (GitHub renders the .md directly)
+/README.html
+/ANALYSIS_GUIDE.html
+/HACKATHON_THEME.html
+/NEWSLETTER_SAMPLE.html
+.Rproj.user/
+.Rhistory
+.RData
+
+# --- OS / editor ---
+.DS_Store
+.vscode/

@@ -1,0 +1,87 @@
+/*-- scss:defaults --*/
+// Vibe Coding talk — clean, figure-forward Reveal.js theme
+$body-bg:        #ffffff;
+$body-color:     #1d2733;
+$presentation-heading-color: #C80F2E;   // Fairfield cardinal red (slide titles)
+$link-color:     #1B4F8A;
+$selection-bg:   #A8C5E0;
+
+$font-family-sans-serif: "Helvetica Neue", "Arial", sans-serif;
+$presentation-heading-font: "Helvetica Neue", "Arial", sans-serif;
+$presentation-heading-font-weight: 700;
+$presentation-font-size-root: 30px;
+
+/*-- scss:rules --*/
+// Force slide titles to Fairfield cardinal red (overrides Quarto's #000 !important)
+html:not(.print-pdf) .reveal .slides section h1,
+html:not(.print-pdf) .reveal .slides section h2,
+html:not(.print-pdf) .reveal .slides section h3,
+html:not(.print-pdf) .reveal .slides section h4 {
+  color: #C80F2E !important;
+}
+
+.reveal .slides section h2 {
+  border-bottom: 3px solid #C80F2E;   // cardinal red (title underline)
+  padding-bottom: 0.25em;
+  margin-bottom: 0.4em;
+  letter-spacing: -0.01em;
+}
+
+.reveal section.center h1,
+.reveal section.center h2,
+.reveal section.center h3 {
+  border-bottom: none;
+}
+
+// Big centered title slides
+.reveal .slides section.center {
+  text-align: center;
+}
+
+.reveal strong { color: #1B4F8A; }
+
+.reveal .slide-number {
+  background-color: transparent;
+  color: #9AA5B1;
+  font-size: 0.6em;
+}
+
+// Keep figures roomy and centered
+.reveal .slides img,
+.reveal .slides .quarto-figure {
+  box-shadow: none;
+  border: none;
+  margin: 0 auto;
+}
+
+.reveal .progress { color: #1B4F8A; }
+
+// Image-only slides: hide the empty title (and its red underline)
+.reveal .slides section.bg-only h2 {
+  display: none;
+}
+
+// Photo slide with a caption beneath the image (image and caption share width)
+.reveal .slides section .image-with-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  height: 100%;
+  width: 62%;
+  margin: 0 auto;
+}
+.reveal .slides section .image-with-caption img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin: 0;
+}
+.reveal .slides section .photo-caption {
+  margin-top: 0.6em;
+  width: 100%;
+  font-size: 0.5em;
+  line-height: 1.35;
+  color: #5A6573;
+  text-align: left;
+}

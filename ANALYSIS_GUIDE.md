@@ -24,8 +24,8 @@ This guide explains the R analysis code for processing and analyzing the pre/pos
 - Loads the recoded `.rds` file
 - Computes descriptive statistics and Wilcoxon signed-rank tests
 - Stores results in `w_*` objects (e.g., `w_se`, `w_kn`, `w_br`)
-- Provides `plot_baseline()`, `plot_barriers()`, `plot_overview()`, `plot_alluvial()` functions for slides/report figures
-- Used by both `slides.qmd` (Reveal.js presentation) and `field-guide.qmd` (PDF field guide)
+- Provides `plot_baseline()`, `plot_barriers()`, `plot_overview()`, `plot_alluvial()` functions for the figures
+- Used by `field-guide.qmd` (the PDF field guide)
 
 ## The Codebook
 
@@ -46,8 +46,7 @@ Rscript clean_data.R
 # 2. Recode text responses to ordered factors
 Rscript recode_likert.R
 
-# 3. Generate slides and field guide (uses talk_setup.R)
-quarto render slides.qmd
+# 3. Generate the field guide (uses talk_setup.R)
 quarto render field-guide.qmd
 ```
 

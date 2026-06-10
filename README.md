@@ -13,7 +13,6 @@ This kit accompanies the inaugural Vibe Coding Hackathon at the Meditz College o
 | [`field-guide/`](field-guide/) | **The Facilitator's Field Guide** — the full blueprint: phases, run-of-show, judging rubric, campus-coalition strategy, recruitment, and the assessment kit. Start here. (`.qmd` source + compiled `.pdf`) |
 | [`HACKATHON_THEME.md`](HACKATHON_THEME.md) | **The Kaizen theme guide** handed to participants — the pedagogy and the day's challenge framing. |
 | [`NEWSLETTER_SAMPLE.md`](NEWSLETTER_SAMPLE.md) | **A sample clinic newsletter** sent to participants between the workshop and the event — models the encouraging, practical tone that sustains momentum. |
-| [`talk/`](talk/) | **The conference talk** (Quarto Reveal.js) that pitches the model to potential adopters. (`.qmd` source + self-contained `.html`) |
 | [`R/`](R/) | **The analysis pipeline** — base-R scripts to clean survey exports, recode Likert items, and produce the figures, plus the `codebook.csv` that drives the recoding. |
 | [`ANALYSIS_GUIDE.md`](ANALYSIS_GUIDE.md) | How the R code works and how to point it at your own survey data. |
 | [`images/`](images/) | Figures referenced by the documents. |
@@ -31,10 +30,9 @@ The `.qmd` sources are built with [Quarto](https://quarto.org/) and R:
 
 ```bash
 quarto render field-guide/field-guide.qmd
-quarto render talk/slides.qmd
 ```
 
-> **Note on data:** the R scripts and figures depend on participant survey data, which is **not included** in this repository to protect student privacy (see below). The compiled `field-guide.pdf` and `slides.html` are provided so you can read everything as-is. To regenerate the figures, supply your own survey exports in the format described in `ANALYSIS_GUIDE.md` and re-run the pipeline.
+> **Note on data:** the R scripts and figures depend on participant survey data, which is **not included** in this repository to protect student privacy (see below). The compiled `field-guide.pdf` is provided so you can read everything as-is. To regenerate the figures, supply your own survey exports in the format described in `ANALYSIS_GUIDE.md` and re-run the pipeline.
 
 ## A note on privacy
 

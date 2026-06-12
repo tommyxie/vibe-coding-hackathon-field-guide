@@ -1,4 +1,4 @@
-# Vibe Coding Hackathon — Facilitator's Kit
+# Vibe Coding Hackathon — Organizer's Kit
 
 A complete, adaptable toolkit for running a **liberal-arts-oriented "vibe coding" hackathon**: a program that moves liberal-arts students from passive AI consumers to creators who build working software prototypes in a single day, guided by an AI agent in plain language.
 
@@ -10,7 +10,7 @@ This kit accompanies the inaugural Vibe Coding Hackathon at the Meditz College o
 
 | Path | What it is |
 |---|---|
-| [`field-guide/`](field-guide/) | **The Facilitator's Field Guide** — the full blueprint: phases, run-of-show, judging rubric, campus-coalition strategy, recruitment, and the assessment kit. Start here. (`.qmd` source + compiled `.pdf`) |
+| [`field-guide/`](field-guide/) | **The Organizer's Field Guide** — the full blueprint: phases, run-of-show, judging rubric, campus-coalition strategy, recruitment, and the assessment kit. Start here. (`.qmd` source + compiled `.pdf`) |
 | [`HACKATHON_THEME.md`](HACKATHON_THEME.md) | **The Kaizen theme guide** handed to participants — the pedagogy and the day's challenge framing. |
 | [`NEWSLETTER_SAMPLE.md`](NEWSLETTER_SAMPLE.md) | **A sample clinic newsletter** sent to participants between the workshop and the event — models the encouraging, practical tone that sustains momentum. |
 | [`SURVEY_INSTRUMENT.md`](SURVEY_INSTRUMENT.md) | **The pre/post survey instrument** — the blank questionnaire (questions + response scales) you can recreate in your own Qualtrics. No response data, just the instrument. |

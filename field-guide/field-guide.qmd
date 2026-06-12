@@ -1,6 +1,6 @@
 ---
 title: "Run Your Own AI-Coding Hackathon"
-subtitle: "A Facilitator's Field Guide: Building a liberal-arts-oriented 'vibe coding' program"
+subtitle: "An Organizer's Field Guide: Building a liberal-arts-oriented vibe coding program"
 author: "Tommy Xie, Ph.D., Director of Fredrickson Family Innovation Lab, Meditz College of Arts and Sciences, Fairfield University"
 date: "2026-06-12"
 date-format: "MMMM YYYY"
@@ -89,10 +89,10 @@ a single day. The aim is to move them from **passive AI consumers to creators**
 of human-centered, ethical tools, and to walk away believing they belong in
 tech-adjacent work.
 
-**It is already happening outside the classroom.** A working parent built "Crash
-Out Diary," an anonymous venting app that answers with a grounding technique; a
-journalist built "LunchBox Buddy," which reads a photo of your fridge and plans
-meals; a biologist vibe-coded a working proteomics-analysis platform in minutes
+**It is already happening outside the classroom.** A working parent built ["Crash
+Out Diary,"](https://crashoutdiary.vercel.app/) an anonymous venting app that answers with a grounding technique; a
+journalist built ["LunchBox Buddy,"](https://www.nytimes.com/2025/02/27/technology/personaltech/vibecoding-ai-software-programming.html) which reads a photo of your fridge and plans
+meals; a biologist vibe-coded a working [proteomics-analysis platform](https://doi.org/10.1021/acs.jproteome.5c00984) in minutes
 and published on it. Non-experts are shipping real, useful software, which is
 exactly the premise this program puts in front of students.
 
@@ -152,23 +152,26 @@ below.
 # 4 · Hackathon-day programming
 
 ::: {.callout-important appearance="simple" icon=false}
-**TEMPLATE: a six-hour build day (12:00–6:00 PM).** The *tooling* (a blank
-canvas; Claude Desktop or Antigravity) and the *pitch format* (a 5-minute
-presentation + 2–3 minutes of judges' feedback) are from the actual event; the
-block *timing* is a template, extended with two fixes our participants asked for
-(a fuller mid-point check-in and a dedicated pitch-prep window). Adjust freely.
+**TEMPLATE: a six-and-a-half-hour build day (11:30 AM–6:00 PM).** The *tooling*
+(a blank canvas; Claude Desktop or Antigravity) and the *pitch format* (a
+5-minute presentation + 2–3 minutes of judges' feedback) are from the actual
+event; the block *timing* is a template, extended with two fixes our
+participants asked for (a fuller mid-point check-in and a dedicated pitch-prep
+window). It reserves three hours for building and a full hour for pitches and
+judging. Adjust freely.
 :::
 
 | Time | Block | Notes |
 |---|---|---|
-| 12:00–12:15 | **Welcome & framing** | State the theme and rules. One hard rule: *no pre-written code*; start from a blank canvas in Claude Desktop or Antigravity. |
-| 12:15–12:45 | **Planning sprint (no code yet)** | Concept, user, architecture, UX flow, feature list, tech stack. Enforce: nothing gets generated until the plan exists. |
-| 12:45–3:00 | **Build block 1** | First working version. Encourage a "milestone save" the moment anything runs. |
-| 3:00–3:15 | **Mid-point check-in** | Each builder names one win and logs rough edges as *signals, not failures.* |
-| 3:15–5:00 | **Build block 2** | Iterate toward the demo. Mentors float. |
-| 5:00–5:20 | **Pitch prep** | Dedicated window with the rubric in hand + one practice pass. |
-| 5:20–5:55 | **Pitches & judging** | Per team: a 5-min pitch (the app and its Kaizen connection · *Early Prototype vs. Current Version* · live demo · future vision) + 2–3 min of judges' feedback. |
-| 5:55–6:00 | **Awards** | Recognize progress, not just polish. |
+| 11:30–12:00 | **Welcome, lunch & framing** | State the theme and rules over lunch. One hard rule: *no pre-written code*; start from a blank canvas in Claude Desktop or Antigravity. |
+| 12:00–12:30 | **Planning sprint (no code yet)** | Concept, user, architecture, UX flow, feature list, tech stack. Enforce: nothing gets generated until the plan exists. |
+| 12:30–2:00 | **Build block 1** | First working version. Encourage a "milestone save" the moment anything runs. |
+| 2:00–2:15 | **Mid-point check-in** | Each builder names one win and logs rough edges as *signals, not failures.* |
+| 2:15–3:45 | **Build block 2** | Iterate toward the demo. Mentors float. |
+| 3:45–4:00 | **Break** | Step away, reset, come back fresh for the final push. |
+| 4:00–4:40 | **Pitch prep** | Dedicated window with the rubric in hand + one practice pass. |
+| 4:40–5:40 | **Pitches & judging** | Per team: a 5-min pitch (the app and its Kaizen connection · *Early Prototype vs. Current Version* · live demo · future vision) + 2–3 min of judges' feedback. |
+| 5:40–6:00 | **Awards & closing remarks** | Recognize progress, not just polish. |
 
 **The two guidelines that matter most:** (1) *plan before you generate*: the
 30-minute no-code planning sprint forces problem definition; (2) *milestone
@@ -188,7 +191,7 @@ three principles set the tone for the room:
 - **No finish line**: you never "arrive" at perfection; the prototype should
   feel like the *beginning* of something, not a finished product.
 
-![Spotify MVP skateboard-to-car diagram, Henrik Kniberg. Source: blog.crisp.se](promo/Making-sense-of-MVP-.jpg){fig-align="center" width="80%"}
+![Spotify MVP skateboard-to-car diagram, Henrik Kniberg. Source: blog.crisp.se](../images/Making-sense-of-MVP-.jpg){fig-align="center" width="80%"}
 
 The theme is not decoration; it is the mechanism. Three concrete moves turn
 those principles into measurable confidence:
@@ -347,6 +350,12 @@ change one axis at a time and re-measure.
 | "Where do I fit in tech?" stays fuzzy | Add a short module on software-team roles (PM, UX, technical writer, AI ethicist) |
 | Prototypes feel like throwaway demos | Partner with local nonprofits so students build against a real brief |
 | You can't prove it worked | Build the pre/post survey in from day one (see the Appendix) |
+
+## Want to know more?
+
+The full project is open on GitHub: source documents, the analysis pipeline, the survey instrument, and the Kaizen theme guide are all there to fork and adapt.
+
+<https://github.com/tommyxie/vibe-coding-hackathon-field-guide>
 
 ---
 
